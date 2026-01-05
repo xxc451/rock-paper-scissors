@@ -20,43 +20,14 @@ function playGame() {
 
     function playRound(humanChoice, computerChoice) {
         humanChoice = humanChoice.at(0).toUpperCase() + humanChoice.toLowerCase().slice(1);
-        console.log(humanChoice)
-        switch (true) {
-            case humanChoice === "Rock" && computerChoice === "Rock":
-                console.log("Tie!");
-                break;
-            case humanChoice === "Rock" && computerChoice === "Paper":
-                computerScore++;
-                console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-                break;
-            case humanChoice === "Rock" && computerChoice === "Scissors":
-                humanScore++;
-                console.log(`You Win! ${humanChoice} beats ${computerChoice}`);
-                break;
-
-            case humanChoice === "Paper" && computerChoice === "Rock":
-                humanScore++;
-                console.log(`You Win! ${humanChoice} beats ${computerChoice}`);
-                break;
-            case humanChoice === "Paper" && computerChoice === "Paper":
-                console.log("Tie!");
-                break;
-            case humanChoice === "Paper" && computerChoice === "Scissors":
-                computerScore++;
-                console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-                break;
-
-            case humanChoice === "Scissors" && computerChoice === "Rock":
-                computerScore++;
-                console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-                break;
-            case humanChoice === "Scissors" && computerChoice === "Paper":
-                humanScore++;
-                console.log(`You Win! ${humanChoice} beats ${computerChoice}`);
-                break;
-            case humanChoice === "Scissors" && computerChoice === "Scissors":
-                console.log("Tie!");
-                break;
+        if (humanChoice === computerChoice) {
+            console.log("Tie!");
+        } else if (humanChoice === "Rock" && computerChoice === "Scissors" || humanChoice === "Paper" && computerChoice === "Rock" || humanChoice === "Scissors" && computerChoice === "Paper") {
+            humanScore++;
+            console.log(`You Win! ${humanChoice} beats ${computerChoice}`);
+        } else {
+            computerScore++;
+            console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
         }
     }
 
